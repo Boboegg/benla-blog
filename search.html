@@ -5,21 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#fbf8f1">
+  <meta name="theme-color" content="#113632">
   <meta name="description" content="管中祥的文章與聲音紀錄。閱讀媒體觀察、地方故事與讀書筆記，收聽《我的民雄朋友們》與《燦爛時光會客室》。">
   <title>管中祥｜搜尋 · BENLA</title>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=f904e1c794fe">
 </head>
 <body data-page="search">
   <a class="skip" href="#main">跳到主要內容</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="index.html"><span>管中祥</span><small lang="en">BENLA</small></a>
+      <a class="brand" href="index.html" aria-label="管中祥 BENLA 首頁">
+        <svg class="mark" viewBox="0 0 46 42" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14v20q12-1 20 5 8-6 20-5V14M8 8v21q9 1 15 7 6-6 15-7V8"/>
+            <path d="M13 13v12m5-17v19m5-24v27m5-20v17m5-13v11" stroke="#b34d2e"/>
+          </g>
+        </svg>
+        <span>管中祥</span><small lang="en">BENLA</small>
+      </a>
       <nav aria-label="主要導覽"><a href="index.html">首頁</a><a href="articles.html">文章</a><a href="podcasts.html">Podcast</a><a href="search.html" aria-current="page"><i class="glass" aria-hidden="true"></i>搜尋</a></nav>
     </div>
   </header>
-  <main id="main" tabindex="-1"><div class="wrap directory">
-  <h1>搜尋</h1>
+  <main id="main" tabindex="-1"><div class="directory-head">
+  <svg class="waves" viewBox="0 0 660 220" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 221 C220 215 252 10 429 96 S596 113 660 9"/><path d="M0 225 C220 209 252 23 429 101 S596 123 660 20"/><path d="M0 229 C220 203 252 36 429 106 S596 133 660 31"/><path d="M0 233 C220 197 252 49 429 111 S596 143 660 42"/><path d="M0 237 C220 191 252 62 429 116 S596 153 660 53"/><path d="M0 241 C220 185 252 75 429 121 S596 163 660 64"/><path d="M0 245 C220 179 252 88 429 126 S596 173 660 75"/><path d="M0 249 C220 173 252 101 429 131 S596 183 660 86"/><path d="M0 253 C220 167 252 114 429 136 S596 193 660 97"/><path d="M0 257 C220 161 252 127 429 141 S596 203 660 108"/><path d="M0 261 C220 155 252 140 429 146 S596 213 660 119"/><path d="M0 265 C220 149 252 153 429 151 S596 223 660 130"/><path d="M0 269 C220 143 252 166 429 156 S596 233 660 141"/><path d="M0 273 C220 137 252 179 429 161 S596 243 660 152"/><path d="M0 277 C220 131 252 192 429 166 S596 253 660 163"/></svg>
+  <div class="wrap">
+    <h1>全站搜尋</h1>
+    <span>共 1045 筆</span>
+  </div>
+</div>
+<div class="wrap directory">
   <form class="filters" role="search">
     <label class="query"><i class="glass" aria-hidden="true"></i><input type="search" name="q" aria-label="搜尋標題、主題或節目" placeholder="輸入關鍵字" maxlength="100" autocomplete="off"></label>
     <select name="topic" aria-label="主題或節目"><option value="">全部主題</option></select>
@@ -31,8 +45,8 @@
   <nav class="pagination" aria-label="分頁"></nav>
   <noscript>請開啟 JavaScript 使用搜尋，也可從頁尾前往原站閱讀。</noscript>
 </div>
-<script src="catalog.js"></script>
-<script src="archive.js"></script>
+<script src="catalog.js?v=b60b6bd7a79e"></script>
+<script src="archive.js?v=2087a6d7396b"></script>
 </main>
   <footer>
     <div class="wrap foot">
@@ -42,8 +56,17 @@
         <a href="https://benlakuang.blogspot.com/">Blogger ↗</a>
         <a href="https://telecom.ccu.edu.tw/p/404-1088-11538.php?Lang=zh-tw">中正大學傳播學系 ↗</a>
       </nav>
-      <a href="#main" class="top-link">回到上方 ↑</a>
+      <a href="#" class="top-link">回到上方 ↑</a>
     </div>
   </footer>
+  <aside class="player" aria-label="Podcast 播放器" hidden>
+    <div class="wrap player-inner">
+      <img alt="" width="56" height="56">
+      <div class="track" aria-live="polite"><strong></strong><a></a></div>
+      <audio controls preload="none" aria-label="單集播放控制"></audio>
+      <button type="button" aria-label="關閉播放器">×</button>
+    </div>
+  </aside>
+  <script src="player.js?v=a5eba21fb883"></script>
 </body>
 </html>

@@ -8,6 +8,10 @@ const results = document.querySelector("#results");
 const pager = document.querySelector(".pagination");
 const statusLine = document.querySelector(".status");
 const pageSize = 12;
+if (section === "podcasts") {
+  year.setAttribute("aria-label", "Podcast 上架年份");
+  year.options[0].textContent = "所有上架年份";
+}
 
 topic.options[0].textContent = {
   articles: "所有文章主題", podcasts: "所有節目", search: "所有主題與節目"
@@ -32,12 +36,12 @@ function element(tag, text, className) {
 function result(item) {
   const row = element("article", "", "result");
   const meta = element("div", "", "result-info");
-  const date = element("time", item.date.replaceAll("-", "."));
+  const date = element("time", item.date.replaceAll("-", ".") + (item.kind === "podcasts" ? " 上架" : ""));
   date.dateTime = item.date;
   meta.append(date, element("span", item.label));
   const info = element("div");
   const title = element("h2");
-  const articleLink = element("a", item.title);
+  const articleLink = element("a", item.title, "listen");
   articleLink.href = item.url;
   title.append(articleLink);
   info.append(title);
@@ -52,6 +56,18 @@ function result(item) {
     apple.href = item.apple;
     apple.setAttribute("aria-label", "Apple Podcasts ｜ " + item.title);
     sources.append(apple);
+  }
+  if (item.stream) {
+    const controls = element("div", "", "cover-control");
+    const art = element("img");
+    art.src = item.category + ".webp";
+    art.alt = "";
+    const play = element("button", "", "play");
+    play.type = "button";
+    play.dataset.stream = item.stream;
+    play.setAttribute("aria-label", "播放 " + item.title);
+    controls.append(art, play);
+    row.append(controls);
   }
   row.append(meta, info, sources);
   return row;
@@ -80,6 +96,7 @@ function render() {
   const first = (current - 1) * pageSize;
   const visible = matches.slice(first, first + pageSize);
   results.replaceChildren(...visible.map(result));
+  results.dispatchEvent(new Event("resultsrendered"));
   let message = "共 " + matches.length.toLocaleString("zh-TW") + " 筆";
   if (totalPages > 1) {
     message += "，顯示第 " + (first + 1) + "–" + (first + visible.length) + " 筆";
