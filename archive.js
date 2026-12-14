@@ -26,6 +26,11 @@ function tidy(text) {
   return text.normalize("NFKC").toLowerCase().replaceAll("臺", "台").replace(/\s+/g, "");
 }
 
+const indexText = typeof articleText === "undefined" ? {} : articleText;
+const searchKeys = new Map(items.map(item => [item, tidy([
+  item.title, item.label, item.summary, item.source, item.date, indexText[item.url]
+].join(" "))]));
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -47,9 +52,10 @@ function result(item) {
   info.append(title);
   if (item.summary) info.append(element("p", item.summary));
   const sources = element("div", "", "sources");
-  const primary = element("a", item.source + " ↗");
+  const action = item.kind === "articles" ? "閱讀全文 →" : item.source + " ↗";
+  const primary = element("a", action);
   primary.href = item.url;
-  primary.setAttribute("aria-label", item.source + " ｜ " + item.title);
+  primary.setAttribute("aria-label", action + " ｜ " + item.title);
   sources.append(primary);
   if (item.apple) {
     const apple = element("a", "Apple Podcasts ↗");
@@ -87,7 +93,7 @@ function render() {
   const matches = items.filter(item => {
     if (topic.value && item.category !== topic.value) return false;
     if (year.value && !item.date.startsWith(year.value)) return false;
-    const searchable = tidy([item.title, item.label, item.summary, item.source, item.date].join(" "));
+    const searchable = searchKeys.get(item);
     return words.every(word => searchable.includes(word));
   });
   const totalPages = Math.ceil(matches.length / pageSize);

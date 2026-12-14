@@ -300,3 +300,46 @@ html:has(.listening) { scroll-padding-bottom:110px }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+/* 文章內頁 */
+.reading { width:min(730px,100% - 2 * var(--gutter)); margin:0 auto; padding:54px 0 76px }
+body[data-page="article"] .mast { border-bottom:1px solid var(--line) }
+.reading-head { margin:0 0 34px }
+.reading-head nav,.reading-meta { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:15px }
+.reading-head nav a:last-child { color:var(--rust); font-weight:600 }
+.reading-head nav span { color:#a8b1a7 }
+.reading h1 { font-size:clamp(33px,3.4vw,47px); line-height:1.4; margin:15px 0 19px; letter-spacing:.03em; text-wrap:balance }
+.reading-meta { flex-wrap:wrap }
+.reading-meta span:first-child { color:var(--ink); font-weight:600 }
+.reading-meta time { font-size:15px; padding-left:14px; border-left:1px solid var(--line); letter-spacing:0 }
+.readlength { margin-left:auto; font-size:14px }
+.prose { font-size:19px; line-height:2; color:#202f2a; letter-spacing:.028em; line-break:strict }
+.prose p,.prose blockquote { margin:0 0 1.25em; text-wrap:pretty }
+.prose blockquote { border-left:3px solid #ae6642; margin-inline:0; padding:6px 0 6px 1.4em; color:#38504a; font-family:var(--serif) }
+.prose figure { margin:1.65em 0 }
+.prose figure a { display:block; cursor:zoom-in }
+.prose img { margin:auto; width:auto; max-height:min(74vh,640px); height:auto; object-fit:contain; border-radius:4px }
+.prose .caption { margin:-1.4em 0 2em; color:var(--muted); font-size:15px; line-height:1.7; text-align:center }
+.prose a,.attribution a,.back-index { text-decoration:underline; text-decoration-thickness:1px; color:#24655c }
+.reading a:hover { color:var(--rust) }
+.media-link { font-size:16px }
+.attribution { border-top:1px solid var(--line); padding:21px 0 28px; margin-top:42px; font-size:15px; color:var(--muted) }
+.attribution p { margin:0 0 8px }
+.adjacent { display:flex; gap:28px; justify-content:space-between; padding:23px 0 25px; border-block:1px solid var(--line) }
+.adjacent a { max-width:47%; font:700 19px/1.6 var(--serif) }
+.adjacent a+a { text-align:right }
+.adjacent small { display:block; font:500 14px/2 sans-serif; color:var(--rust); margin-bottom:4px }
+.back-index { display:inline-block; margin-top:25px; font-size:16px }
+@media (max-width:720px) {
+  .reading { padding:30px 0 45px }
+  .reading h1 { font-size:30px; margin:13px 0 18px }
+  .reading-head { margin-bottom:26px }
+  .reading-meta,.reading-meta time,.readlength,.reading-head nav { font-size:13px }
+  .reading-meta { gap:9px }
+  .reading-meta time { padding-left:9px }
+  .prose { font-size:17px; line-height:1.9; letter-spacing:.01em }
+  .prose figure { margin:1.25em 0 }
+  .prose .caption { margin-top:-.9em; font-size:14px }
+  .adjacent { gap:18px }
+  .adjacent a { font-size:17px }
+}
