@@ -3,7 +3,7 @@
 const dock = document.querySelector(".player");
 const audio = dock.querySelector("audio");
 const nowPlaying = dock.querySelector("strong");
-const fallback = dock.querySelector("a");
+const trackTitle = dock.querySelector(".track span");
 let source = "";
 let showName = "";
 
@@ -18,7 +18,7 @@ function syncButtons() {
 
 function showFallback() {
   if (!source) return;
-  nowPlaying.textContent = "無法播放，請至 Firstory 收聽";
+  nowPlaying.textContent = "串流暫時無法播放，請稍後重試";
   syncButtons();
 }
 
@@ -43,8 +43,7 @@ document.addEventListener("click", event => {
     audio.src = stream;
     showName = episode.querySelector(".meta a, .result-info span").textContent;
     dock.querySelector("img").src = episode.querySelector("img").src;
-    fallback.href = link.href;
-    fallback.textContent = link.firstChild.textContent.trim() + " ↗";
+    trackTitle.textContent = link.textContent.trim();
     dock.hidden = false;
     document.body.classList.add("listening");
   }

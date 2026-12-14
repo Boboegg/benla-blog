@@ -46,23 +46,22 @@ function result(item) {
   meta.append(date, element("span", item.label));
   const info = element("div");
   const title = element("h2");
-  const articleLink = element("a", item.title, "listen");
-  articleLink.href = item.url;
+  const articleLink = element(item.stream ? "button" : "a", item.title, "listen");
+  if (item.stream) {
+    articleLink.type = "button";
+    articleLink.addEventListener("click", () => row.querySelector(".play").click());
+  } else if (item.kind === "articles") {
+    articleLink.href = item.url;
+  }
   title.append(articleLink);
   info.append(title);
   if (item.summary) info.append(element("p", item.summary));
   const sources = element("div", "", "sources");
-  const action = item.kind === "articles" ? "閱讀全文 →" : item.source + " ↗";
+  const action = item.kind === "articles" ? "閱讀全文 →" : "本集連結 →";
   const primary = element("a", action);
   primary.href = item.url;
   primary.setAttribute("aria-label", action + " ｜ " + item.title);
   sources.append(primary);
-  if (item.apple) {
-    const apple = element("a", "Apple Podcasts ↗");
-    apple.href = item.apple;
-    apple.setAttribute("aria-label", "Apple Podcasts ｜ " + item.title);
-    sources.append(apple);
-  }
   if (item.stream) {
     const controls = element("div", "", "cover-control");
     const art = element("img");
