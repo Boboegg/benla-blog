@@ -8,8 +8,9 @@
   <meta name="format-detection" content="telephone=no,email=no,address=no">
   <meta name="theme-color" content="#113632">
   <meta name="description" content="管中祥的文章與聲音紀錄。閱讀媒體觀察、地方故事與讀書筆記，收聽《我的民雄朋友們》與《燦爛時光會客室》。">
-  <title>管中祥｜文章 · BENLA</title>
+  <title>管中祥｜部落格 · BENLA</title>
   <link rel="stylesheet" href="site.css?v=764555070ee3">
+  <link rel="stylesheet" href="blog.css?v=20dd7a8ebe74">
 </head>
 <body data-page="articles">
   <a class="skip" href="#main">跳到主要內容</a>
@@ -24,40 +25,57 @@
         </svg>
         <span>管中祥</span><small lang="en">BENLA</small>
       </a>
-      <nav aria-label="主要導覽"><a href="index.html">首頁</a><a href="articles.html" aria-current="page">文章</a><a href="podcasts.html">Podcast</a><a href="search.html"><i class="glass" aria-hidden="true"></i>搜尋</a></nav>
+      <nav aria-label="主要導覽"><a href="index.html">首頁</a><a href="articles.html" aria-current="page">部落格</a><a href="podcasts.html">Podcast</a><a href="search.html"><i class="glass" aria-hidden="true"></i>搜尋</a></nav>
     </div>
   </header>
-  <main id="main" tabindex="-1"><div class="directory-head">
-  <svg class="waves" viewBox="0 0 660 220" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 221 C220 215 252 10 429 96 S596 113 660 9"/><path d="M0 225 C220 209 252 23 429 101 S596 123 660 20"/><path d="M0 229 C220 203 252 36 429 106 S596 133 660 31"/><path d="M0 233 C220 197 252 49 429 111 S596 143 660 42"/><path d="M0 237 C220 191 252 62 429 116 S596 153 660 53"/><path d="M0 241 C220 185 252 75 429 121 S596 163 660 64"/><path d="M0 245 C220 179 252 88 429 126 S596 173 660 75"/><path d="M0 249 C220 173 252 101 429 131 S596 183 660 86"/><path d="M0 253 C220 167 252 114 429 136 S596 193 660 97"/><path d="M0 257 C220 161 252 127 429 141 S596 203 660 108"/><path d="M0 261 C220 155 252 140 429 146 S596 213 660 119"/><path d="M0 265 C220 149 252 153 429 151 S596 223 660 130"/><path d="M0 269 C220 143 252 166 429 156 S596 233 660 141"/><path d="M0 273 C220 137 252 179 429 161 S596 243 660 152"/><path d="M0 277 C220 131 252 192 429 166 S596 253 660 163"/></svg>
-  <div class="wrap">
-    <h1>文章典藏</h1>
-    <span>共 423 篇</span>
+  <main id="main" tabindex="-1"><div class="wrap journal">
+  <h1 class="sr-only">管中祥的部落格</h1>
+  <svg aria-hidden="true" class="topic-symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="symbol-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="symbol-media" viewBox="0 0 24 24"><path d="M3 4h15v14a2 2 0 0 0 4 0V8h-4M3 4v13q0 3 3 3h14M6 8h9M6 12h3v4H6zM12 12h3m-3 4h3"/></symbol>
+    <symbol id="symbol-life" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0M12 2v2M4 5l1.5 1.5M20 5l-1.5 1.5M2 14h20M5 18h14M9 21h6"/></symbol>
+    <symbol id="symbol-reading" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></symbol>
+    <symbol id="symbol-sound" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></symbol>
+  </svg>
+  <aside class="side" aria-label="部落格工具">
+    <form class="filters" role="search">
+      <div class="side-heading"><label for="keywords">搜尋文章</label><button type="reset" hidden>清除篩選</button></div>
+      <label class="query"><i class="glass" aria-hidden="true"></i><input id="keywords" type="search" name="q" aria-label="搜尋文章" placeholder="輸入關鍵字…" maxlength="100" autocomplete="off"></label>
+      <div class="side-heading topic-title" id="topic-label">文章分類</div>
+      <select name="topic" aria-label="文章分類"><option value="">所有主題</option></select>
+      <div class="topic-list" role="group" aria-labelledby="topic-label"></div>
+      <label class="side-heading year-title" for="years">依年份瀏覽</label>
+      <select id="years" name="year" aria-label="刊登年份"><option value="">所有年份</option></select>
+    </form>
+    <a class="book-link" href="articles.zip" download="管中祥文章與照片.zip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      <span>下載全部文章與照片<small>離線閱讀　ZIP · 33.1 MB</small></span>
+    </a>
+  </aside>
+  <div class="feed">
+    <section class="showcase" data-picks="medium-173bc89ffbce.html medium-f06f0e150f26.html medium-bf26764b8822.html" aria-label="精選文章" hidden>
+      <div class="slides" aria-live="polite"></div>
+      <div class="slide-tools">
+        <span class="slide-count"></span>
+        <button type="button" aria-label="上一篇精選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="下一篇精選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <div class="feed-head"><h2>最新文章</h2><div class="feed-controls"><span class="status" role="status" aria-live="polite"></span><select aria-label="文章排序" class="sort"><option value="new">由新到舊</option><option value="old">由舊到新</option></select></div></div>
+    <div id="results"></div>
+    <nav class="pagination" aria-label="分頁"></nav>
+    <noscript>請開啟 JavaScript 以瀏覽文章，或下載完整圖文離線閱讀。</noscript>
   </div>
 </div>
-<div class="wrap directory">
-  <form class="filters" role="search">
-    <label class="query"><i class="glass" aria-hidden="true"></i><input type="search" name="q" aria-label="搜尋標題、內文或主題" placeholder="搜尋標題、內文或主題" maxlength="100" autocomplete="off"></label>
-    <select name="topic" aria-label="主題或節目"><option value="">全部主題</option></select>
-    <select name="year" aria-label="刊登年份"><option value="">所有年份</option></select>
-    <button type="reset">清除篩選</button>
-  </form>
-  <div class="collection-tools">
-    <p class="status" role="status" aria-live="polite"></p>
-<a class="get-book" href="articles.zip" download="管中祥文章與照片.zip">下載全部文章與照片 <small>ZIP · 33.1 MB</small> ↓</a>
-  </div>
-  <div id="results"></div>
-  <nav class="pagination" aria-label="分頁"></nav>
-  <noscript>請開啟 JavaScript 使用搜尋，或下載文章包離線閱讀。</noscript>
-</div>
-<script src="catalog.js?v=22e3756792bb"></script>
+<script src="catalog.js?v=8e1807523148"></script>
 <script src="article-text.js?v=9acbbb619014"></script>
-<script src="archive.js?v=6f961e950940"></script>
+<script src="archive.js?v=16b2495bd785"></script>
 </main>
   <footer>
     <div class="wrap foot">
       <span class="byline">管中祥 <small lang="en">BENLA</small></span>
       <nav aria-label="站內導覽">
-        <a href="articles.html">文章典藏</a>
+        <a href="articles.html">部落格</a>
         <a href="podcasts.html">節目典藏</a>
         <a href="search.html">全站搜尋</a>
       </nav>
